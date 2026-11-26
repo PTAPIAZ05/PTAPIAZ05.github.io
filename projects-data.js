@@ -53,7 +53,7 @@ const PROJECTS = {
 
   "ndot-01": {
     section: "Nevada Department of Transportation",
-    sectionLink: "projects#ndot",
+    sectionLink: "projects#internships",
     title: "Barrier & Guard Rail Replacement",
     image: "images/ndot-01.jpg",
     imageCaption: "NDoT Plan Sheet",
@@ -72,7 +72,7 @@ const PROJECTS = {
 
   "ndot-02": {
     section: "Nevada Department of Transportation",
-    sectionLink: "projects#ndot",
+    sectionLink: "projects#internships",
     title: "Culvert Headwall Replacement",
     image: "images/ndot-02.jpg",
     imageCaption: "NDoT Structural Plan Sheet",
@@ -94,7 +94,7 @@ const PROJECTS = {
 
   "ndot-03": {
     section: "Nevada Department of Transportation",
-    sectionLink: "projects#ndot",
+    sectionLink: "projects#internships",
     title: "Protective Tortoise Fencing & Drainage Systems",
     image: "images/ndot-03.jpg",
     imageCaption: "NDoT Plan Sheet",

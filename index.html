@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=2">
+<link rel="prefetch" href="projects">
 <style>
   :root{
     --space-top:#04060f;
@@ -21,7 +22,6 @@
     --iss-panel:#1f3a5c;
   }
   html, body{overflow:hidden; margin:0;}
-  html.entered, html.entered body{overflow:auto;}
 
   .hero-scene{
     position:relative;
@@ -233,6 +233,7 @@
     cursor:pointer;
     animation:pulseGlow 2.4s ease-in-out infinite;
   }
+  .enter-btn{text-decoration:none; display:inline-block;}
   .enter-btn:hover{background:rgba(79,163,227,0.28);}
   @keyframes pulseGlow{
     0%,100%{box-shadow:0 0 0 0 rgba(79,163,227,0.25);}
@@ -314,7 +315,7 @@
     </h1>
   </div>
 
-  <button type="button" class="enter-btn" id="enter-btn">Enter Portfolio</button>
+  <a href="projects" class="enter-btn" id="enter-btn">Enter Portfolio</a>
 
 </div>
 
@@ -453,135 +454,33 @@
     }
   })();
 
-  // Click-to-enter gate: locked until the visitor clicks. Once entered,
-  // there is no way back to this scene short of a full page reload.
+  // Click-to-enter: fade the scene out, then open the Projects page.
   (function(){
     var scene = document.getElementById('scene');
     var enterBtn = document.getElementById('enter-btn');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var leaving = false;
 
-    function enter(){
-      document.documentElement.classList.add('entered');
+    function enter(e){
+      if (e) e.preventDefault();
+      if (leaving) return;
+      leaving = true;
+      if (reduceMotion){ window.location.href = enterBtn.href; return; }
       scene.classList.add('hero-exit');
-      window.setTimeout(function(){
-        scene.style.display = 'none';
-      }, 700);
+      window.setTimeout(function(){ window.location.href = enterBtn.href; }, 600);
     }
 
     enterBtn.addEventListener('click', enter);
     scene.addEventListener('click', function(e){
       if (e.target === enterBtn) return;
-      enter();
+      enter(e);
+    });
+    // Coming back with the browser's Back button: show the scene again.
+    window.addEventListener('pageshow', function(e){
+      if (e.persisted){ leaving = false; scene.classList.remove('hero-exit'); }
     });
   })();
 </script>
 
-<!-- ================= MAIN SITE CONTENT ================= -->
-<div id="main-content">
-
-<div class="titleblock">
-  <div class="titleblock-inner">
-    <div>
-      <h1 class="tb-name"><a href="./">PEDRO TAPIA ZAMORA</a></h1>
-      <div class="tb-role"><strong>Mechanical Engineering Student — Clean Energy · Energy Storage · Aerospace · Manufacturing</strong></div>
-    </div>
-  </div>
-</div>
-
-<nav class="index">
-  <div class="wrap">
-    <a href="./" class="current"><span class="num">01</span>HOME</a>
-    <a href="projects"><span class="num">02</span>PROJECTS</a>
-    <a href="volunteering"><span class="num">03</span>VOLUNTEERING</a>
-    <a href="contact"><span class="num">04</span>CONTACT</a>
-  </div>
-</nav>
-
-<!-- ================= ABOUT ME ================= -->
-<section class="sheet plain">
-  <div class="wrap">
-    <div class="two-col" style="display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:start;">
-      <div>
-        <div class="sheet-header">
-          <h2>About Me</h2>
-        </div>
-        <blockquote class="about-quote">
-          “A hero is an ordinary individual who finds the strength to persevere and endure in spite of overwhelming obstacles.”
-          <cite class="about-quote-cite">— Christopher Reeve</cite>
-        </blockquote>
-        <p style="font-size:1.05rem; max-width:60ch;">
-          Hello! My name is Pedro Tapia Zamora and I am a Mechanical Engineering 3rd-Year at Boston University concentrating in Energy Technologies &amp; Sustainability with a minor in Mathematics. I am driven to save the planet by improving the efficiency of clean energy technologies and creating sustainable solutions for manufacturing challenges in aeronautical structures. At heart I am a problem solver who thinks creatively to build innovative solutions. I combine rigorous analysis with hands-on field experience to deliver engineering work that makes a real impact.
-        </p>
-        <a href="projects" class="btn sage" style="margin-top:10px;">View the Work</a>
-      </div>
-
-      <div class="photo-slot tall">
-        <img class="photo" src="images/portrait.jpg" alt="Portrait photo"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="photo-fallback">Drop images/portrait.jpg here — a portrait or a photo of you at work/in the field</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= OUTSIDE HOBBIES ================= -->
-<section class="sheet">
-  <div class="wrap">
-    <div class="sheet-header">
-      <h2>Outside Hobbies</h2>
-    </div>
-    <p class="sheet-sub">Just some things I do outside the lab and classroom.</p>
-
-    <div class="timeline-container">
-      <div class="timeline-line"></div>
-
-      <div class="timeline-card timeline-card-top">
-        <div class="card">
-          <div class="photo-slot wide" style="margin-bottom:12px;">
-            <img class="photo" src="images/hobby-01.jpg" alt="Powerlifting photo"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="photo-fallback">images/hobby-01.jpg</div>
-          </div>
-          <h3>Powerlifting</h3>
-          <p>I enjoy challenging my physical limits and going beyond. Powerlifting has allowed me to build a disciplined mindset that endures no matter what. Also, I just love having capable strength as it has allowed me to live a sustainable life.</p>
-        </div>
-      </div>
-
-      <div class="timeline-card timeline-card-bottom">
-        <div class="card">
-          <div class="photo-slot wide" style="margin-bottom:12px;">
-            <img class="photo" src="images/hobby-02.jpg" alt="Cooking photo"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="photo-fallback">images/hobby-02.jpg</div>
-          </div>
-          <h3>Cooking</h3>
-          <p>My mother taught me how to cook and it has since been a creative outlet of mine. Cooking has shown me that it is a form of art that is often overlooked yet carries as much value as a brush and paint.</p>
-        </div>
-      </div>
-
-      <div class="timeline-card timeline-card-top">
-        <div class="card">
-          <div class="photo-slot wide" style="margin-bottom:12px;">
-            <img class="photo" src="images/hobby-03.jpg" alt="Watching films photo"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="photo-fallback">images/hobby-03.jpg</div>
-          </div>
-          <h3>Watching Films</h3>
-          <p>With any free time, I always take that as an excuse to watch films. Films are a great storytelling technique that has given me a deep appreciation for cinema. My favorite films are Donnie Darko, Superman, Rocky, and Coraline!</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Pedro Tapia Zamora</span>
-    <span><a href="contact">Get in touch →</a></span>
-  </div>
-</footer>
-
-</div><!-- /#main-content -->
-
-<script src="site.js?v=2"></script>
 </body>
 </html>

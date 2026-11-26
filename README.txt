@@ -1,12 +1,12 @@
 Drop your image files in this folder using these exact names and they'll appear
 automatically on the site (no code editing needed):
 
-  portrait.jpg                          - Home page hero photo
+  portrait.jpg                          - About page photo
   ndot-01.jpg .. ndot-03.jpg             - NDOT project cards (ndot-03 = Protective Tortoise Fencing & Drainage Systems)
   research-01.jpg, research-02.jpg       - Formal Research cards
   bu-01.jpg .. bu-06.jpg                 - Boston University cards (B-03 Rocket Nozzle, B-04 Acrylic Truss, B-05 water project, B-06 Mechanical Fidget Device)
   ata-01.jpg .. ata-04.jpg               - ATA cards
-  hobby-01.jpg .. hobby-03.jpg           - "Outside Hobbies" cards (home page)
+  hobby-01.jpg .. hobby-03.jpg           - "Outside Hobbies" cards (About page)
   volunteer-01.jpg                       - Volunteering: Nevada Boys State
   volunteer-02.jpg                       - Volunteering: Critical Care Comics
   contact.jpg                            - Contact page photo (optional)
@@ -16,8 +16,9 @@ instead of a broken image icon -- so it's safe to leave images out until
 you have them. These same images automatically show up on each project's
 detail page too (project.html), since it pulls from the same file.
 
-The front page (index.html) is fully drawn in code (SVG + CSS) -- it does
-not need any image files.
+The front page (index.html) is the animated cover screen, fully drawn in
+code (SVG + CSS). "Enter Portfolio" opens the Projects page; About Me and
+Outside Hobbies live on about.html.
 
 Recommended: keep images under ~500KB each (resize/compress before adding)
 so the site stays fast to load.
